@@ -1,23 +1,26 @@
 import Artigos from "@/lib/Artigos.json";
 import { Metadata } from "next";
 
-// Tipagem mínima para a rota dinâmica
-type Params = {
-  id: string;
-};
-
+// Gerando metadados para a página
 export const generateMetadata = async ({
   params,
 }: {
-  params: Params;
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> => {
-  const artigo = Artigos.find((item) => item.id === Number(params.id));
+  const { id } = await params;
+  const artigo = Artigos.find((item) => item.id === Number(id));
   if (!artigo) return { title: "Artigo não encontrado", description: "" };
   return { title: artigo.titulo, description: artigo.conteudo };
 };
 
-const DetalhesFilme = async ({ params }: { params: Params }) => {
-  const detalhes = Artigos.find((item) => item.id === Number(params.id));
+// Componente da página
+const DetalhesFilme = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
+  const { id } = await params;
+  const detalhes = Artigos.find((item) => item.id === Number(id));
   if (!detalhes) return <h1>Artigo não encontrado</h1>;
 
   return (
