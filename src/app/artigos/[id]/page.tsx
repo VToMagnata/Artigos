@@ -1,19 +1,13 @@
 import Artigos from "@/lib/Artigos.json";
 import { Metadata } from "next";
 
-type Props = {
-  params: { id: string };
-};
-
-export const generateMetadata = async ({
-  params,
-}: Props): Promise<Metadata> => {
+export const generateMetadata = async ({ params }): Promise<Metadata> => {
   const artigo = Artigos.find((item) => item.id === Number(params.id));
   if (!artigo) return { title: "Artigo não encontrado", description: "" };
   return { title: artigo.titulo, description: artigo.conteudo };
 };
 
-const DetalhesFilme = async ({ params }: Props) => {
+const DetalhesFilme = async ({ params }) => {
   const detalhes = Artigos.find((item) => item.id === Number(params.id));
   if (!detalhes) return <h1>Artigo não encontrado</h1>;
 
