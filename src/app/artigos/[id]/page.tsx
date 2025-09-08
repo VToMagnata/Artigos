@@ -1,9 +1,6 @@
 import Artigos from "@/lib/Artigos.json";
 import { Metadata } from "next";
-
-type PageProps = {
-  params: { id: string };
-};
+import { PageProps } from "next/types/app";
 
 export const generateMetadata = async ({
   params,
@@ -13,7 +10,7 @@ export const generateMetadata = async ({
   return { title: artigo.titulo, description: artigo.conteudo };
 };
 
-// 🔹 O componente precisa ser async também
+// 🔹 componente async
 const DetalhesFilme = async ({ params }: PageProps) => {
   const detalhes = Artigos.find((item) => item.id === Number(params.id));
   if (!detalhes) return <h1>Artigo não encontrado</h1>;
