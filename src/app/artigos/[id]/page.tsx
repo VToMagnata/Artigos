@@ -1,17 +1,19 @@
 import Artigos from "@/lib/Artigos.json";
 import { Metadata } from "next";
-import { PageProps } from "next/types/app";
+
+type Props = {
+  params: { id: string };
+};
 
 export const generateMetadata = async ({
   params,
-}: PageProps): Promise<Metadata> => {
+}: Props): Promise<Metadata> => {
   const artigo = Artigos.find((item) => item.id === Number(params.id));
   if (!artigo) return { title: "Artigo não encontrado", description: "" };
   return { title: artigo.titulo, description: artigo.conteudo };
 };
 
-// 🔹 componente async
-const DetalhesFilme = async ({ params }: PageProps) => {
+const DetalhesFilme = async ({ params }: Props) => {
   const detalhes = Artigos.find((item) => item.id === Number(params.id));
   if (!detalhes) return <h1>Artigo não encontrado</h1>;
 
