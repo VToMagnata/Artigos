@@ -1,26 +1,26 @@
+export const dynamic = "force-static";
+
 import Artigos from "@/lib/Artigos.json";
 import { Metadata } from "next";
 
-// Gerando metadados para a página
 export const generateMetadata = async ({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { slug: string };
 }): Promise<Metadata> => {
-  const { id } = await params;
-  const artigo = Artigos.find((item) => item.id === Number(id));
+  const artigo = Artigos.find((item) => item.slug === params.slug);
   if (!artigo) return { title: "Artigo não encontrado", description: "" };
   return { title: artigo.titulo, description: artigo.conteudo };
 };
 
-// Componente da página
-const DetalhesFilme = async ({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) => {
-  const { id } = await params;
-  const detalhes = Artigos.find((item) => item.id === Number(id));
+export async function generateStaticParams() {
+  return Artigos.map((item) => ({
+    slug: item.slug,
+  }));
+}
+
+const DetalhesArtigo = async ({ params }: { params: { slug: string } }) => {
+  const detalhes = Artigos.find((item) => item.slug === params.slug);
   if (!detalhes) return <h1>Artigo não encontrado</h1>;
 
   return (
@@ -37,4 +37,4 @@ const DetalhesFilme = async ({
   );
 };
 
-export default DetalhesFilme;
+export default DetalhesArtigo;
