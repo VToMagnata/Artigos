@@ -1,6 +1,7 @@
 export const dynamic = "force-static";
 
 import Artigos from "@/lib/Artigos.json";
+import Artigos2 from "@/lib/Artigos2.json";
 import { Metadata } from "next";
 
 export const generateMetadata = async ({
@@ -20,8 +21,15 @@ export async function generateStaticParams() {
 }
 
 const DetalhesArtigo = async ({ params }: { params: { slug: string } }) => {
-  const detalhes = Artigos.find((item) => item.slug === params.slug);
-  if (!detalhes) return <h1>Artigo não encontrado</h1>;
+  let detalhes = Artigos.find((item) => item.slug === params.slug);
+
+  if (!detalhes) {
+    detalhes = Artigos2.find((item) => item.slug === params.slug);
+  }
+
+  if (!detalhes) {
+    return <h1>Artigo não encontrado</h1>;
+  }
 
   return (
     <div
